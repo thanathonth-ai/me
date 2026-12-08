@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Resume | Index.html</title>
+
+  <!-- Bootstrap 5 + Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <!-- Google Font: Prompt -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --blue-900: #0b2a4a;
+      --blue-700: #0d4f8b;
+      --blue-500: #1e88e5;
+      --blue-300: #64b5f6;
+      --blue-100: #e3f2fd;
+      --blue-50:  #f4f9ff;
+      --text:     #1f2d3d;
+      --muted:    #6b7c93;
+      --sidebar-w: 320px;
+    }
+
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Prompt', sans-serif;
+      color: var(--text);
+      background: var(--blue-50);
+      line-height: 1.7;
+    }
+
+    /* ---------- Sidebar (navbar ด้านซ้าย) ---------- */
+    .sidebar {
+      position: fixed;
+      top: 0; left: 0; bottom: 0;
+      width: var(--sidebar-w);
+      background: linear-gradient(180deg, var(--blue-900) 0%, var(--blue-700) 100%);
+      color: #fff;
+      padding: 2.5rem 1.75rem;
+      overflow-y: auto;
+      z-index: 1030;
+    }
+    .profile-img {
+      width: 140px; height: 140px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 4px solid rgba(255,255,255,.35);
+      box-shadow: 0 8px 24px rgba(0,0,0,.25);
+    }
+    .sidebar h1 { font-size: 1.5rem; font-weight: 600; margin: 1.1rem 0 .15rem; }
+    .sidebar .role { color: var(--blue-300); font-weight: 400; font-size: .95rem; }
+
+    .contact-list { list-style: none; padding: 0; margin: 1.75rem 0; font-size: .9rem; }
+    .contact-list li { display: flex; gap: .75rem; align-items: flex-start; margin-bottom: .75rem; word-break: break-word; }
+    .contact-list i { color: var(--blue-300); font-size: 1.05rem; line-height: 1.5; }
+    .contact-list a { color: #fff; text-decoration: none; }
+    .contact-list a:hover { text-decoration: underline; }
+
+    .sidebar .nav-link {
+      color: rgba(255,255,255,.78);
+      border-radius: .6rem;
+      padding: .6rem .9rem;
+      font-weight: 400;
+      display: flex; align-items: center; gap: .7rem;
+      transition: background .2s, color .2s;
+    }
+    .sidebar .nav-link:hover { background: rgba(255,255,255,.1); color: #fff; }
+    .sidebar .nav-link.active { background: #fff; color: var(--blue-700); font-weight: 500; }
+    .sidebar .nav-link:focus-visible { outline: 2px solid var(--blue-300); outline-offset: 2px; }
+
+    .social a {
+      width: 38px; height: 38px;
+      display: inline-flex; align-items: center; justify-content: center;
+      border-radius: 50%;
+      background: rgba(255,255,255,.12);
+      color: #fff; text-decoration: none;
+      transition: background .2s;
+    }
+    .social a:hover { background: var(--blue-500); }
+
+    /* ---------- Content ---------- */
+    main { margin-left: var(--sidebar-w); padding: 3rem 3.5rem; max-width: 1100px; }
+    section { padding: 1.5rem 0 2.5rem; scroll-margin-top: 1rem; }
+
+    .section-title {
+      font-weight: 600; font-size: 1.6rem; color: var(--blue-900);
+      display: flex; align-items: center; gap: .75rem; margin-bottom: 1.5rem;
+    }
+    .section-title::after {
+      content: ""; flex: 1; height: 2px;
+      background: linear-gradient(90deg, var(--blue-300), transparent);
+    }
+    .section-title i { color: var(--blue-500); }
+
+    .card-box {
+      background: #fff;
+      border: 1px solid var(--blue-100);
+      border-radius: 1rem;
+      padding: 1.5rem 1.75rem;
+      box-shadow: 0 4px 18px rgba(13,79,139,.06);
+    }
+
+    /* Timeline */
+    .timeline { position: relative; padding-left: 1.75rem; border-left: 3px solid var(--blue-100); }
+    .timeline-item { position: relative; margin-bottom: 1.75rem; }
+    .timeline-item:last-child { margin-bottom: 0; }
+    .timeline-item::before {
+      content: ""; position: absolute; left: calc(-1.75rem - 9px); top: .45rem;
+      width: 15px; height: 15px; border-radius: 50%;
+      background: var(--blue-500); border: 3px solid #fff;
+      box-shadow: 0 0 0 2px var(--blue-300);
+    }
+    .timeline-item h3 { font-size: 1.1rem; font-weight: 500; margin: 0; }
+    .timeline-item .org { color: var(--blue-700); font-weight: 400; }
+    .timeline-item .period {
+      display: inline-block; font-size: .8rem; color: var(--blue-700);
+      background: var(--blue-100); padding: .1rem .7rem; border-radius: 2rem; margin: .35rem 0;
+    }
+    .timeline-item ul { margin: .4rem 0 0; padding-left: 1.1rem; color: var(--muted); font-size: .95rem; }
+
+    /* Skills */
+    .skill-label { display: flex; justify-content: space-between; font-size: .92rem; margin-bottom: .3rem; }
+    .progress { height: 9px; background: var(--blue-100); border-radius: 1rem; }
+    .progress-bar { background: linear-gradient(90deg, var(--blue-500), var(--blue-300)); border-radius: 1rem; }
+
+    .badge-skill {
+      background: var(--blue-100); color: var(--blue-700);
+      font-weight: 400; font-size: .85rem; padding: .45rem .9rem; border-radius: 2rem;
+    }
+
+    /* Projects */
+    .project-card { height: 100%; transition: transform .2s, box-shadow .2s; }
+    .project-card:hover { transform: translateY(-4px); box-shadow: 0 10px 26px rgba(13,79,139,.14); }
+    .project-card h3 { font-size: 1.05rem; font-weight: 500; }
+    .project-card p { color: var(--muted); font-size: .92rem; margin-bottom: .75rem; }
+    .project-icon {
+      width: 46px; height: 46px; border-radius: .8rem;
+      display: flex; align-items: center; justify-content: center;
+      background: var(--blue-100); color: var(--blue-500); font-size: 1.4rem; margin-bottom: .9rem;
+    }
+
+    .btn-blue { background: var(--blue-500); color: #fff; border: none; border-radius: 2rem; padding: .6rem 1.6rem; }
+    .btn-blue:hover { background: var(--blue-700); color: #fff; }
+
+    footer { color: var(--muted); font-size: .85rem; text-align: center; padding: 1rem 0 0; }
+
+    /* ---------- Mobile ---------- */
+    .topbar { display: none; }
+    @media (max-width: 991.98px) {
+      .topbar {
+        display: flex; align-items: center; justify-content: space-between;
+        position: sticky; top: 0; z-index: 1040;
+        background: var(--blue-900); color: #fff; padding: .75rem 1rem;
+      }
+      .sidebar { transform: translateX(-100%); transition: transform .3s; box-shadow: 4px 0 24px rgba(0,0,0,.3); }
+      .sidebar.open { transform: translateX(0); }
+      main { margin-left: 0; padding: 1.75rem 1.25rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      * { transition: none !important; scroll-behavior: auto !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Topbar (มือถือ) -->
+  <div class="topbar">
+    <strong>นาย ธนธรณ์ ถอนโพธิ์</strong>
+    <button class="btn btn-sm btn-outline-light" id="menuBtn" aria-label="เปิดเมนู"><i class="bi bi-list fs-5"></i></button>
+  </div>
+
+  <!-- Sidebar Navbar -->
+  <nav class="sidebar text-center" id="sidebar">
+    <img class="profile-img" alt="รูปโปรไฟล์"
+         src="https://t1.blockdit.com/photos/2020/11/5fb952383d4b9b0cc0fd7d2e_800x0xcover_3aaaqsST.jpg">
+    <h1> นาย ธนธรณ์ ถอนโพธิ์</h1>
+    <div class="role">Front-end Developer</div>
+
+    <ul class="contact-list text-start">
+      <li><i class="bi bi-envelope-fill"></i><a href="thanathon.th@rmuti.qc.th">thanathon.th@rmuti.qc.th</a></li>
+      <li><i class="bi bi-telephone-fill"></i><a href="tel:+66812345678">097-260-6032</a></li>
+      <li><i class="bi bi-geo-alt-fill"></i><span>นครราชสีมา, ประเทศไทย</span></li>
+      <li><i class="bi bi-calendar-event-fill"></i><span>อายุ 19 ปี</span></li>
+    </ul>
+
+    <ul class="nav flex-column text-start mb-4">
+      <li class="nav-item"><a class="nav-link active" href="#about"><i class="bi bi-person-fill"></i>เกี่ยวกับฉัน</a></li>
+      <li class="nav-item"><a class="nav-link" href="#experience"><i class="bi bi-briefcase-fill"></i>ประสบการณ์ทำงาน</a></li>
+      
+      <li class="nav-item"><a class="nav-link" href="#skills"><i class="bi bi-stars"></i>ทักษะ</a></li>
+      <li class="nav-item"><a class="nav-link" href="#projects"><i class="bi bi-folder-fill"></i>ผลงาน</a></li>
+    </ul>
+
+    <div class="social d-flex justify-content-center gap-2">
+      <a href="#" aria-label="GitHub"><i class="bi bi-github"></i></a>
+      <a href="#" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+      <a href="#" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main>
+
+    <section id="about">
+      <h2 class="section-title"><i class="bi bi-person-fill"></i>เกี่ยวกับฉัน</h2>
+      <div class="card-box">
+        <p class="mb-3">
+          
+
+        </p>
+        <a href="#" class="btn btn-blue"><i class="bi bi-download me-2"></i>ดาวน์โหลด PDF</a>
+      </div>
+    </section>
+
+    <section id="experience">
+      <h2 class="section-title"><i class="bi bi-briefcase-fill"></i>ประวัติการศึกษา</h2>
+      <div class="card-box">
+        <div class="timeline">
+          <div class="timeline-item">
+            <h3>มหาวิทยาลัยเทคโนโลยีราชมงคลอีสาน (มทร.อีสาน)</h3>         
+            <span class="period">2569 – ปัจจุบัน</span>
+            <ul>
+              <li>ชั้นปีที่ 2 </li>
+              <li>คณะบริหาร</li>
+              <li>ระบบสารสนเทศและนวัตกรรมธุรกิจดิจิทัล</li>
+            </ul>
